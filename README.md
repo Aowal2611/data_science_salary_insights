@@ -142,22 +142,7 @@ FROM salary_ranking
 WHERE ranking <= 3
 ORDER BY `year` ASC, ranking ASC;
 
-FROM salary_year;
-
--- 2. Advanced EDA: Fetching Top 3 Highest Paid Job Titles Per Year using Window Functions
-WITH avg_salary_cte AS (
-    SELECT work_year AS `year`, job_title, AVG(salary_in_usd) AS avg_salary
-    FROM ds_salaries_staging
-    GROUP BY work_year, job_title
-),
-salary_ranking AS (
-    SELECT `year`, job_title, avg_salary,
-           DENSE_RANK() OVER (PARTITION BY `year` ORDER BY avg_salary DESC) AS ranking
-    FROM avg_salary_cte
-)
-SELECT * FROM salary_ranking WHERE ranking <= 3 ORDER BY `year` ASC, ranking ASC;
 ```
-
 ---
 
 ### 2. 🧩 Data Modeling & Schema Transformation (Power Query)
