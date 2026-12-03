@@ -20,33 +20,6 @@ An end-to-end data analytics and business intelligence project. This project cov
 
 #### 📝 Core Data Cleaning & EDA Queries Used:
 ```sql
--- 1. Standardizing Cryptic Source Codes to Full Professional Names
-UPDATE ds_salaries_staging
-SET experience_level = CASE 
-    WHEN experience_level = 'MI' THEN 'Mid_Level'
-    WHEN experience_level = 'SE' THEN 'Senior_Level'
-    WHEN experience_level = 'EN' THEN 'Entry_Level'
-    WHEN experience_level = 'EX' THEN 'Executive_Level'
-    ELSE 'UNKNOWN'
-END;
--- 1. Advanced EDA: Total Salary Growth & Rolling Total Over the Years (Window Function)
-WITH salary_year AS (
-    SELECT 
-        work_year AS `year`,
-        SUM(salary_in_usd) AS total_salary
-    FROM ds_salaries_staging
-    WHERE work_year IS NOT NULL
-    GROUP BY work_year
-)
-SELECT 
-    `year`,
-    total_salary,
-    SUM(total_salary) OVER(ORDER BY `year` ASC) AS rolling_total_salary,
-
--- PROJECT: DATA SCIENCE SALARIES - DATA CLEANING & EDA
--- AUTHOR: DATA ANALYST PRO
--- DESCRIPTION: Cleaning raw data and performing Exploratory Data Analysis
-
 USE ds_salaries_db;
 
 -- --------------------------------------------------------------------
