@@ -3,7 +3,7 @@
 -- AUTHOR: DATA ANALYST PRO
 -- DESCRIPTION: Cleaning raw data and performing Exploratory Data Analysis
 
-USE world_layoffs;
+USE ds_salaries_db;
 
 -- --------------------------------------------------------------------
 -- STEP 1: STAGING (Creating a backup table to work safely)
@@ -96,7 +96,10 @@ WITH salary_year AS (
 SELECT 
     `year`,
     total_salary,
-    SUM(total_salary) OVER(ORDER BY `year` ASC) AS rolling_total_salary
+    SUM(total_salary) OVER(ORDER BY `year` ASC) AS rolling_total_salary,
+     LAG(total_salary) OVER(ORDER BY `year` ASC) AS prev_year_salary,
+    ROUND(((total_salary - LAG(total_salary) OVER(
+    ORDER BY `year` ASC)) / LAG(total_salary) OVER(ORDER BY `year` ASC)) * 100, 2) AS yoy_growth_pct
 FROM salary_year;
 
 -- Question 2: Top 3 Highest Paid Job Titles Per Year based on Average Salary
